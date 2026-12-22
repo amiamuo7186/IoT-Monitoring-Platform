@@ -13,7 +13,8 @@ CREATE TABLE Devices (
     id INT PRIMARY KEY AUTO_INCREMENT,
     numSerie VARCHAR(100) NOT NULL UNIQUE,
     nom VARCHAR(50) NOT NULL,
-    etat VARCHAR(50) NOT NULL,
+    etat ENUM('actif','en maintenance','inactif')  NOT NULL,
+    
     id_Location INT NOT NULL,
     CONSTRAINT fk_location_devices
     FOREIGN KEY (id_Location) REFERENCES Locations(id)
@@ -61,57 +62,52 @@ CREATE TABLE deviceGroup (
 
 
 
+
 -- 1. Locations
 INSERT INTO Locations (nom, adresse, description) VALUES
-('Siège Casablanca', '12 Boulevard Zerktouni, Casablanca', 'Bureaux administratifs'),
-('Entrepôt Tanger', 'Zone franche, Tanger', 'Stockage et chambre froide'),
-('Usine Kénitra', 'Zone industrielle, Kénitra', 'Site de production'),
-('Centre de données Rabat', 'Technopolis, Rabat', 'Salle des serveurs'),
-('Agence Marrakech', 'Quartier Guéliz, Marrakech', 'Agence commerciale'),
+('Siege Casablanca', '12 Boulevard Zerktouni, Casablanca', 'Bureaux administratifs'),
+('Entrepot Tanger', 'Zone franche, Tanger', 'Stockage et chambre froide'),
+('Usine Kenitra', 'Zone industrielle, Kenitra', 'Site de production'),
+('Centre de donnees Rabat', 'Technopolis, Rabat', 'Salle des serveurs'),
+('Agence Marrakech', 'Quartier Gueliz, Marrakech', 'Agence commerciale'),
 ('Agence Agadir', 'Quartier Talborjt, Agadir', 'Agence en cours d''ouverture');
 
 
 -- 2. Devices
 INSERT INTO Devices (numSerie, nom, etat, id_Location) VALUES
-('DEV-001', 'Station météo toit', 'actif', 1),
+('DEV-001', 'Station meteo toit', 'actif', 1),
 ('DEV-002', 'Thermostat salle A', 'actif', 1),
-('DEV-003', 'Moniteur qualité air', 'actif', 1),
-('DEV-004', 'Compteur électrique', 'actif', 1),
-('DEV-005', 'Contrôleur chambre froide', 'actif', 2),
-('DEV-006', 'Moniteur entrepôt', 'en maintenance', 2),
+('DEV-003', 'Moniteur qualite air', 'actif', 1),
+('DEV-004', 'Compteur electrique', 'actif', 1),
+('DEV-005', 'Controleur chambre froide', 'actif', 2),
+('DEV-006', 'Moniteur entrepot', 'en maintenance', 2),
 ('DEV-007', 'Analyseur de vibrations', 'actif', 3),
-('DEV-008', 'Contrôleur moteur', 'actif', 3),
-('DEV-009', 'Contrôleur hydraulique', 'actif', 3),
-('DEV-010', 'Contrôleur four', 'inactif', 3),
+('DEV-008', 'Controleur moteur', 'actif', 3),
+('DEV-009', 'Controleur hydraulique', 'actif', 3),
+('DEV-010', 'Controleur four', 'inactif', 3),
 ('DEV-011', 'Moniteur baie serveurs', 'actif', 4),
-('DEV-012', 'Passerelle réseau', 'inactif', 5);
+('DEV-012', 'Passerelle reseau', 'inactif', 5);
 
 
 -- 3. Sensors
--- id_Devices correspond a Devices.id
--- Les equipements ont ete inseres dans l'ordre 1 a 12.
-
 INSERT INTO Sensors (nom, type, unite, id_Devices) VALUES
-('Température extérieure', 'température', '°C', 1),
-('Humidité extérieure', 'humidité', '%', 1),
-('Pression atmosphérique', 'pression', 'hPa', 1),
-('Température salle A', 'température', '°C', 2),
+('Temperature exterieure', 'temperature', 'C', 1),
+('Humidite exterieure', 'humidite', '%', 1),
+('Pression atmospherique', 'pression', 'hPa', 1),
+('Temperature salle A', 'temperature', 'C', 2),
 ('CO2 bureaux', 'CO2', 'ppm', 3),
-('Humidité bureaux', 'humidité', '%', 3),
-('Puissance consommée', 'puissance', 'kW', 4),
-('Température chambre froide', 'température', '°C', 5),
-('Humidité entrepôt', 'humidité', '%', 6),
+('Humidite bureaux', 'humidite', '%', 3),
+('Puissance consommee', 'puissance', 'kW', 4),
+('Temperature chambre froide', 'temperature', 'C', 5),
+('Humidite entrepot', 'humidite', '%', 6),
 ('Vibration machine', 'vibration', 'mm/s', 7),
-('Température moteur', 'température', '°C', 8),
+('Temperature moteur', 'temperature', 'C', 8),
 ('Pression circuit', 'pression', 'bar', 9),
-('Température baie', 'température', '°C', 11),
-('Température four', 'température', '°C', 10);
+('Temperature baie', 'temperature', 'C', 11),
+('Temperature four', 'temperature', 'C', 10);
 
 
 -- 4. Measurements
--- id et id_Sensors sont geres automatiquement / references numeriques.
--- Les capteurs ont ete inseres dans l'ordre 1 a 14.
-
 INSERT INTO Measurements (valeur, date, id_Sensors) VALUES
 (14.5, '2026-12-01 08:00:00', 1),
 (18.0, '2026-12-01 14:00:00', 1),
@@ -173,17 +169,14 @@ INSERT INTO Measurements (valeur, date, id_Sensors) VALUES
 
 -- 5. Groupes
 INSERT INTO Groupes (nom, description) VALUES
-('Surveillance climatique', 'Température, humidité et qualité de l''air'),
-('Équipements critiques', 'Équipements à surveiller en priorité'),
-('Production', 'Équipements de la chaîne de production'),
-('Énergie', 'Suivi de la consommation électrique'),
-('Projet pilote', 'Groupe réservé aux futurs tests');
+('Surveillance climatique', 'Temperature, humidite et qualite de l''air'),
+('Equipements critiques', 'Equipements a surveiller en priorite'),
+('Production', 'Equipements de la chaine de production'),
+('Energie', 'Suivi de la consommation electrique'),
+('Projet pilote', 'Groupe reserve aux futurs tests');
 
 
 -- 6. Liens equipements / groupes
--- id_Device correspond a Devices.id
--- id_Group correspond a Groupes.id
-
 INSERT INTO deviceGroup (id_Device, id_Group) VALUES
 (1, 1),
 (2, 1),
@@ -204,6 +197,5 @@ INSERT INTO deviceGroup (id_Device, id_Group) VALUES
 
 (4, 4),
 (8, 4);
-
 
 COMMIT;
