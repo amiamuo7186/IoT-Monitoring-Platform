@@ -1,11 +1,47 @@
 
 <?include "data.php";
-?>
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+      $etat =$_POST['etat'];
+    if( empty(trim($_POST['nom'])) ){
+      $nom =$_POST['nom'];
+     echo "Bonjour " . $nom;
+    }
+    else{
+     $nom =$_POST['nom'];
+     echo "Bonjour le nom  " . $nom;
+    }
+     if( empty(trim($_POST['numSerie'])) ){
+      $numSerie =$_POST['numSerie'];
+     echo "Bonjour " . $numSerie;
+    }
+    else{
+     $numSerie =$_POST['numSerie'];
+     echo "Bonjour le nom  " . $numSerie;
+    }
+     if( empty(trim($_POST['id_Location'])) ){
+      $id_Location =$_POST['id_Location'];
+     echo "Bonjour " . $id_Location;
+    }
+    else{
+     $id_Location =$_POST['id_Location'];
+     echo "Bonjour le nom  " . $id_Location;
+    }  
+}
 
-<?
 $Query = "SELECT * FROM Devices";
 $result = mysqli_query($con, $Query);
+$Query1="SELECT COUNT(*) FROM Devices WHERE etat='actif'";
+$result1= mysqli_query($con, $Query1);
+ $row1 = mysqli_fetch_assoc($result1);
 
+
+ $Query2="SELECT COUNT(*) FROM Devices WHERE etat='inactif'";
+$result2= mysqli_query($con, $Query2);
+ $row2 = mysqli_fetch_assoc($result2);
+
+ $Query3="SELECT COUNT(*) FROM Devices WHERE etat='en maintenance'";
+$result3= mysqli_query($con, $Query3);
+ $row3 = mysqli_fetch_assoc($result3);
 ?>
 
 
@@ -74,22 +110,22 @@ $result = mysqli_query($con, $Query);
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-slate-500">Total équipements</p>
-                <h3 class="text-3xl font-bold text-slate-800 mt-2"></h3>
+                <h3 class="text-3xl font-bold text-slate-800 mt-2"><? echo $result -> num_rows?></h3>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-slate-500">En ligne</p>
-                <h3 class="text-3xl font-bold text-green-600 mt-2"></h3>
+                <h3 class="text-3xl font-bold text-green-600 mt-2"><? echo $row1["COUNT(*)"]?></h3>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-slate-500">Hors ligne</p>
-                <h3 class="text-3xl font-bold text-red-600 mt-2"></h3>
+                <h3 class="text-3xl font-bold text-red-600 mt-2"><? echo $row2["COUNT(*)"]?></h3>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-slate-500">Maintenance</p>
-                <h3 class="text-3xl font-bold text-amber-500 mt-2"></h3>
+                <h3 class="text-3xl font-bold text-amber-500 mt-2"><? echo $row3["COUNT(*)"]?></h3>
             </div>
 
         </section>
@@ -109,7 +145,7 @@ $result = mysqli_query($con, $Query);
             </div>
 
             <!-- Search and Filter -->
-            <form method="GET" action="index.php"
+            <!-- <form method="GET" action="index.php"
                   class="flex flex-col sm:flex-row gap-3 mb-6">
 
                 <input
@@ -132,7 +168,7 @@ $result = mysqli_query($con, $Query);
                         class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
                     Filtrer
                 </button>
-            </form>
+            </form> -->
 
             <!-- Table -->
             <div class="overflow-x-auto">
