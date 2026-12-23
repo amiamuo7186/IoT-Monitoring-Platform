@@ -18,6 +18,7 @@ CREATE TABLE Devices (
     id_Location INT NOT NULL,
     CONSTRAINT fk_location_devices
     FOREIGN KEY (id_Location) REFERENCES Locations(id)
+    ON DELETE CASCADE
 );
 
 
@@ -30,6 +31,7 @@ CREATE TABLE Sensors (
     id_Devices INT NOT NULL,
     CONSTRAINT fk_devices_sensors
     FOREIGN KEY (id_Devices) REFERENCES Devices(id)
+    ON DELETE CASCADE
 );
 
 
@@ -40,6 +42,7 @@ CREATE TABLE Measurements (
     id_Sensors INT NOT NULL,
     CONSTRAINT fk_sensors_measurements
     FOREIGN KEY (id_Sensors) REFERENCES Sensors(id)
+    ON DELETE CASCADE
 );
 
 
@@ -58,6 +61,7 @@ CREATE TABLE deviceGroup (
     FOREIGN KEY (id_Group) REFERENCES Groupes(id),
     CONSTRAINT fk_devices_devicegroup
     FOREIGN KEY (id_Device) REFERENCES Devices(id)
+    ON DELETE CASCADE
 );
 
 

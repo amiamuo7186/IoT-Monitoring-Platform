@@ -1,4 +1,4 @@
-<?include "data.php";
+<? include "data.php";
 session_start();
 // echo $_SESSION["alert"];
 // unset ($_SESSION["alert"]);
@@ -7,23 +7,24 @@ session_start();
 
 $Query = "SELECT * FROM Devices";
 $result = mysqli_query($con, $Query);
-$Query1="SELECT COUNT(*) FROM Devices WHERE etat='actif'";
-$result1= mysqli_query($con, $Query1);
- $row1 = mysqli_fetch_assoc($result1);
+$Query1 = "SELECT COUNT(*) FROM Devices WHERE etat='actif'";
+$result1 = mysqli_query($con, $Query1);
+$row1 = mysqli_fetch_assoc($result1);
 
 
- $Query2="SELECT COUNT(*) FROM Devices WHERE etat='inactif'";
-$result2= mysqli_query($con, $Query2);
- $row2 = mysqli_fetch_assoc($result2);
+$Query2 = "SELECT COUNT(*) FROM Devices WHERE etat='inactif'";
+$result2 = mysqli_query($con, $Query2);
+$row2 = mysqli_fetch_assoc($result2);
 
- $Query3="SELECT COUNT(*) FROM Devices WHERE etat='en maintenance'";
-$result3= mysqli_query($con, $Query3);
- $row3 = mysqli_fetch_assoc($result3);
+$Query3 = "SELECT COUNT(*) FROM Devices WHERE etat='en maintenance'";
+$result3 = mysqli_query($con, $Query3);
+$row3 = mysqli_fetch_assoc($result3);
 ?>
 
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,10 +34,10 @@ $result3= mysqli_query($con, $Query3);
 </head>
 
 <body class="bg-slate-100 min-h-screen">
-<div class="flex min-h-screen">
+    <div class="flex min-h-screen">
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
+        <!-- Sidebar -->
+        <!-- <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
         <h1 class="text-2xl font-bold mb-10 text-center">
             IoT Monitor
         </h1>
@@ -62,66 +63,66 @@ $result3= mysqli_query($con, $Query3);
                 Mesures
             </a>
         </nav>
-    </aside>
+    </aside> -->
 
-    <!-- Main -->
-    <main class="flex-1 p-6 md:p-10">
+        <!-- Main -->
+        <main class="flex-1 p-6 md:p-10">
 
-        <!-- Header -->
-        <header class="flex justify-between items-center mb-8">
-            <div>
-                <h2 class="text-3xl font-bold text-slate-800">
-                    Dashboard
-                </h2>
-                <p class="text-slate-500 mt-1">
-                    Bienvenue dans votre plateforme IoT
-                </p>
-            </div>
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Dashboard
+                    </h2>
+                    <p class="text-slate-500 mt-1">
+                        Bienvenue dans votre plateforme IoT
+                    </p>
+                </div>
 
-          
-        </header>
 
-        <!-- Statistics -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            </header>
 
-            <div class="bg-white p-6 rounded-xl shadow-sm">
-                <p class="text-slate-500">Total équipements</p>
-                <h3 class="text-3xl font-bold text-slate-800 mt-2"><? echo $result -> num_rows?></h3>
-            </div>
+            <!-- Statistics -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
 
-            <div class="bg-white p-6 rounded-xl shadow-sm">
-                <p class="text-slate-500">En ligne</p>
-                <h3 class="text-3xl font-bold text-green-600 mt-2"><? echo $row1["COUNT(*)"]?></h3>
-            </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Total équipements</p>
+                    <h3 class="text-3xl font-bold text-slate-800 mt-2"><? echo $result->num_rows ?></h3>
+                </div>
 
-            <div class="bg-white p-6 rounded-xl shadow-sm">
-                <p class="text-slate-500">Hors ligne</p>
-                <h3 class="text-3xl font-bold text-red-600 mt-2"><? echo $row2["COUNT(*)"]?></h3>
-            </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">En ligne</p>
+                    <h3 class="text-3xl font-bold text-green-600 mt-2"><? echo $row1["COUNT(*)"] ?></h3>
+                </div>
 
-            <div class="bg-white p-6 rounded-xl shadow-sm">
-                <p class="text-slate-500">Maintenance</p>
-                <h3 class="text-3xl font-bold text-amber-500 mt-2"><? echo $row3["COUNT(*)"]?></h3>
-            </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Hors ligne</p>
+                    <h3 class="text-3xl font-bold text-red-600 mt-2"><? echo $row2["COUNT(*)"] ?></h3>
+                </div>
 
-        </section>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Maintenance</p>
+                    <h3 class="text-3xl font-bold text-amber-500 mt-2"><? echo $row3["COUNT(*)"] ?></h3>
+                </div>
 
-        <!-- Devices Table -->
-        <section class="bg-white rounded-xl shadow-sm p-6">
+            </section>
 
-            <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
-                <h3 class="text-xl font-bold text-slate-800">
-                    Liste des équipements
-                </h3>
+            <!-- Devices Table -->
+            <section class="bg-white rounded-xl shadow-sm p-6">
 
-                <a href="creation.php"
-                   class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-center">
-                    + Ajouter un équipement
-                </a>
-            </div>
+                <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
+                    <h3 class="text-xl font-bold text-slate-800">
+                        Liste des équipements
+                    </h3>
 
-            <!-- Search and Filter -->
-            <!-- <form method="GET" action="index.php"
+                    <a href="creation.php"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-center">
+                        + Ajouter un équipement
+                    </a>
+                </div>
+
+                <!-- Search and Filter -->
+                <!-- <form method="GET" action="index.php"
                   class="flex flex-col sm:flex-row gap-3 mb-6">
 
                 <input
@@ -146,70 +147,76 @@ $result3= mysqli_query($con, $Query3);
                 </button>
             </form> -->
 
-            <!-- Table -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-left">
-                    <thead class="bg-slate-50 text-slate-600">
-                        <tr>
-                            <th class="p-4">Nom</th>
-                            <th class="p-4">Numéro de série</th>
-                            <th class="p-4">État</th>
-                            <th class="p-4">Lieu</th>
-                            <th class="p-4">Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody class="divide-y divide-slate-100">
-
-                        <? for ($i=0; $i < $result -> num_rows; $i++){
-
-                        
-                             $row = mysqli_fetch_assoc($result); ?>
-                            <tr class="hover:bg-slate-50">
-                                <td class="p-4 font-medium text-slate-800">
-                                    <?  echo  $row["nom"]; ?>
-                                  
-                                </td>
-
-                                <td class="p-4 text-slate-600">
-                                    <?  echo  $row["numSerie"];?>
-                                </td>
-
-                                <td class="p-4">
-                                    <span class="px-3 py-1 rounded-full text-sm font-medium <?= $statusClass ?>">
-                                        <?echo  $row["etat"]; ?>
-                                    </span>
-                                </td>
-
-                                <td class="p-4 text-slate-600">
-                                    <?echo  $row["id_Location"]; ?>
-                                </td>
-
-                                <td class="p-4 whitespace-nowrap">
-                                    <a href="devices/edit.php?id=<?= $index + 1 ?>"
-                                       class="text-blue-600 hover:underline mr-3">
-                                        Modifier
-                                    </a>
-
-                                    <a href="devices/delete.php?id=<?= $index + 1 ?>"
-                                       class="text-red-600 hover:underline">
-                                        Supprimer
-                                    </a>
-                                </td>
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 text-slate-600">
+                            <tr>
+                                <th class="p-4">Nom</th>
+                                <th class="p-4">Numéro de série</th>
+                                <th class="p-4">État</th>
+                                <th class="p-4">Lieu</th>
+                                <th class="p-4">Actions</th>
                             </tr>
+                        </thead>
 
-                     <?}?>
+                        <tbody class="divide-y divide-slate-100">
 
-                    </tbody>
-                </table>
-            </div>
+                            <? for ($i = 0; $i < $result->num_rows; $i++) {
 
-        </section>
 
-    </main>
-</div>
+                                $row = mysqli_fetch_assoc($result); ?>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-4 font-medium text-slate-800">
+                                        <? echo $row["nom"]; ?>
+
+                                    </td>
+
+                                    <td class="p-4 text-slate-600">
+                                        <? echo $row["numSerie"]; ?>
+                                    </td>
+
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 rounded-full text-sm font-medium <?= $statusClass ?>">
+                                            <? echo $row["etat"]; ?>
+                                        </span>
+                                    </td>
+
+                                    <td class="p-4 text-slate-600">
+                                        <? echo $row["id_Location"]; ?>
+                                    </td>
+
+                                    <td class="p-4 whitespace-nowrap">
+                                        <form action="edit.php" method="POST" class="inline">
+                                            <input type="hidden" name="id" value="<?= $row["id"] ?>">
+
+                                            <input type="submit" value="Modifier"
+                                                class="text-blue-600 hover:underline mr-3 cursor-pointer bg-transparent border-0">
+                                        </form>
+
+                                        <form action="delete.php" method="POST" class="inline">
+                                            <input type="hidden" name="id" value=" <?= $row["id"] ?>">
+
+                                            <input type="submit" value="Supprimer"
+                                                class="text-red-600 hover:underline mr-3 cursor-pointer bg-transparent border-0">
+                                        </form>
+
+
+                                    </td>
+                                </tr>
+
+                            <? } ?>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
 
 
 </body>
-</html>
 
+</html>
