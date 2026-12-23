@@ -1,5 +1,9 @@
 
-<?php include "data.php"; ?>
+<?php include "data.php";
+$Query="SELECT  id, nom  FROM Locations";
+$result=mysqli_query($con,$Query);
+$data =mysqli_fetch_all($result,MYSQLI_ASSOC );
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -28,7 +32,7 @@
             </p>
         </div>
 
-        <form action="index.php" method="POST" class="space-y-5">
+        <form action="save.php" method="POST" class="space-y-5">
 
             <div>
                 <label for="numSerie" class="block text-sm font-semibold text-slate-700 mb-2">
@@ -61,6 +65,7 @@
             </div>
 
             <div>
+              
                 <label for="etat" class="block text-sm font-semibold text-slate-700 mb-2">
                     État
                 </label>
@@ -75,22 +80,26 @@
                     <option value="inactif">Inactif</option>
                     <option value="en maintenance">En maintenance</option>
                 </select>
+               
             </div>
 
             <div>
+                  
                 <label for="id_Location" class="block text-sm font-semibold text-slate-700 mb-2">
-                    ID de l'emplacement
+                    L'emplacement
                 </label>
 
-                <input
-                    type="number"
+           <select
                     id="id_Location"
                     name="id_Location"
-                    placeholder="Ex : 1"
-                    min="1"
                     required
-                    class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                >
+                    class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white">
+                    <option value="">Sélectionner un état</option>
+                    <? foreach ($data as $row ){?>
+                    <option value= "<?echo $row["id"];?>" > <?echo $row["nom"]?> </option>
+                   <?}?> 
+                </select>
+                 
             </div>
 
             <div class="flex items-center gap-3 pt-4">

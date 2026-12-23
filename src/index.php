@@ -1,32 +1,9 @@
-
 <?include "data.php";
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-      $etat =$_POST['etat'];
-    if( empty(trim($_POST['nom'])) ){
-      $nom =$_POST['nom'];
-     echo "Bonjour " . $nom;
-    }
-    else{
-     $nom =$_POST['nom'];
-     echo "Bonjour le nom  " . $nom;
-    }
-     if( empty(trim($_POST['numSerie'])) ){
-      $numSerie =$_POST['numSerie'];
-     echo "Bonjour " . $numSerie;
-    }
-    else{
-     $numSerie =$_POST['numSerie'];
-     echo "Bonjour le nom  " . $numSerie;
-    }
-     if( empty(trim($_POST['id_Location'])) ){
-      $id_Location =$_POST['id_Location'];
-     echo "Bonjour " . $id_Location;
-    }
-    else{
-     $id_Location =$_POST['id_Location'];
-     echo "Bonjour le nom  " . $id_Location;
-    }  
-}
+session_start();
+// echo $_SESSION["alert"];
+// unset ($_SESSION["alert"]);
+
+
 
 $Query = "SELECT * FROM Devices";
 $result = mysqli_query($con, $Query);
@@ -56,7 +33,6 @@ $result3= mysqli_query($con, $Query3);
 </head>
 
 <body class="bg-slate-100 min-h-screen">
-
 <div class="flex min-h-screen">
 
     <!-- Sidebar -->
@@ -192,6 +168,7 @@ $result3= mysqli_query($con, $Query3);
                             <tr class="hover:bg-slate-50">
                                 <td class="p-4 font-medium text-slate-800">
                                     <?  echo  $row["nom"]; ?>
+                                  
                                 </td>
 
                                 <td class="p-4 text-slate-600">
@@ -231,6 +208,7 @@ $result3= mysqli_query($con, $Query3);
 
     </main>
 </div>
+
 
 </body>
 </html>
