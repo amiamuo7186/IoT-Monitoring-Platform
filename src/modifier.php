@@ -1,10 +1,10 @@
-<? include "data.php";
-include "edit.php";
+<?include "data.php";
 session_start();
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    
     if (empty(trim($_POST['nom']))) {
         $_SESSION["erreurNom"] = "Nom est invalide";
-        header("Location: creation.php");   
+        header("Location: creation.php");
     }
     if (empty(trim($_POST['numSerie']))) {
 
@@ -14,20 +14,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $nomM = trim($_POST['nom']);
     $numSerieM = trim($_POST['numSerie']);
-    $id_LocationM = trim($_POST['id_Location']);
+   $id_LocationM = trim($_POST['id_Location']);
     $etatM = trim($_POST['etat']);
-        $Query = " UPDATE DEVICES
-SET nom = $nomM,
-SET numSerie=$numSerieM,
-SET etat=$etatM,
-SET  id_Location=$id_LocationM 
-WHERE id = $id;";
-$result = mysqli_query($con, $Query);
+    $id = $_SESSION['id'];
+    $Query4 = "UPDATE Devices d
+           SET d.nom = '$nomM',
+               d.numSerie = '$numSerieM',
+               d.etat = '$etatM',
+               d.id_Location = $id_LocationM
+           WHERE id = $id ";
     try {
-        $result;
+        $result = mysqli_query($con, $Query4);
         header("Location: index.php");
-        ;
     } catch (Exception $e) {
         $errorMessage = "Erreur de modification : " . $e->getMessage();
     }
-    } ?>
+
+    session_unset();
+} ?>

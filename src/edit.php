@@ -1,29 +1,14 @@
 <?php include "data.php";
-// include "modifier.php";
+session_start();
 $Query = "SELECT  id, nom  FROM Locations";
 $result = mysqli_query($con, $Query);
 $data = mysqli_fetch_all($result, MYSQLI_ASSOC);
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id= $_POST['id'];
-    echo($id);
-    $Query = "SELECT * FROM Devices d WHERE d.id=$id;";
+if ($_SERVER["REQUEST_METHOD"] == "GET") {
+    $id =$_GET['id'];
+    $_SESSION['id'] = $id;
+    $Query = "SELECT * FROM Devices WHERE id=$id;";
     $result = mysqli_query($con, $Query);
     $row = mysqli_fetch_assoc($result);
-// $Query = " UPDATE DEVICES
-// SET nom = $nomM,
-// SET numSerie=$numSerieM,
-// SET etat=$etatM,
-// SET  id_Location=$id_LocationM 
-// WHERE id = $id;";
-// $result = mysqli_query($con, $Query);
-//     try {
-//         $result;
-//         header("Location: index.php");
-//         ;
-//     } catch (Exception $e) {
-//         $errorMessage = "Erreur de modification : " . $e->getMessage();
-//     }
-
 } ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -59,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </label>
 
                 <input type="text" id="numSerie" name="numSerie" placeholder="Ex : DEV-001" required
-                    value=" <? echo $row["numSerie"]; ?>"
+                    value=" <? echo $row["numSerie"] ?? ""; ?>"
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                 <? if (isset($_SESSION["erreurNum"])) { ?>
                     <span class="block text-red-500 text-sm mt-1">
@@ -75,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </label>
 
                 <input type="text" id="nom" name="nom" placeholder="Ex : Station météo" required
-                    value=" <? echo $row["nom"]; ?>"
+                    value=" <? echo $row["nom"] ?? "" ; ?>"
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                 <? if (isset($_SESSION["erreurNom"])) { ?>
                     <span class="block text-red-500 text-sm mt-1">
@@ -93,10 +78,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <select id="etat" name="etat" value=" <? echo $row["etat"]; ?> " required
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white">
+                     <option value="">Sélectionner un état</option>
+                    <? if ($row["etat"] == "actif") { ?>
+                        <option value="actif" selected>Actif</option>
+                    <? }
+                    else { ?>
+                        <option value="actif" >Actif</option>
+                    <? } ?>
+                    <? if ($row["etat"] == "en maintenance") { ?>
+                        <option value="en maintenance" selected>En maintenance</option>
+                    <? } 
+                    else { ?>
+                        <option value="en maintenance" >en maintenance</option>
+                    <? } ?>
+                    <? if ($row["etat"] == "inactif") { ?>
+                        <option value="inactif" selected>Inactif</option>
+                    <? } 
+                    else { ?>
+                        <option value="inactif" >inactif</option>
+                    <? } ?>
 
-                    <option value="actif">Actif</option>
-                    <option value="inactif">Inactif</option>
-                    <option value="en maintenance">En maintenance</option>
                 </select>
 
             </div>
@@ -106,13 +107,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="id_Location" class="block text-sm font-semibold text-slate-700 mb-2">
                     L'emplacement
                 </label>
-
-                <select id="id_Location" name="id_Location" required value="<? echo $row["id_Location"]; ?>"
+                <select id="id_Location" name="id_Location" required 
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white">
-                    <option value="">Sélectionner un état</option>
-                    <? foreach ($data as $row) { ?>
-                        <option value="<? echo $row["id"]; ?>"> <? echo $row["nom"] ?> </option>
-                    <? } ?>
+                    <option value="">Sélectionner un ville</option>
+                    <? foreach ($data as $row1) {
+                        
+                        if ($row1["id"] == $row["id_Location"]) {
+                            ?>
+                            <option value="<?= $row1["id"]; ?>" selected > <? echo $row1["nom"] ?> </option>
+                        <? }
+                        else{?>
+                           <option  value="<?= $row1["id"]; ?>" > <? echo $row1["nom"]; ?>  </option>
+                    <?}
+                     
+                    } ?>
                 </select>
 
             </div>

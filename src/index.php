@@ -187,7 +187,7 @@ $row3 = mysqli_fetch_assoc($result3);
                                     </td>
 
                                     <td class="p-4 whitespace-nowrap">
-                                        <form action="edit.php" method="POST" class="inline">
+                                        <form action="edit.php" method="GET" class="inline">
                                             <input type="hidden" name="id" value="<?= $row["id"] ?>">
 
                                             <input type="submit" value="Modifier"
