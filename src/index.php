@@ -1,10 +1,5 @@
 <? include "data.php";
 session_start();
-// echo $_SESSION["alert"];
-// unset ($_SESSION["alert"]);
-
-
-
 $Query = "SELECT * FROM Devices";
 $result = mysqli_query($con, $Query);
 $Query1 = "SELECT COUNT(*) FROM Devices WHERE etat='actif'";
@@ -65,10 +60,7 @@ $row3 = mysqli_fetch_assoc($result3);
         </nav>
     </aside> -->
 
-        <!-- Main -->
         <main class="flex-1 p-6 md:p-10">
-
-            <!-- Header -->
             <header class="flex justify-between items-center mb-8">
                 <div>
                     <h2 class="text-3xl font-bold text-slate-800">
@@ -82,7 +74,6 @@ $row3 = mysqli_fetch_assoc($result3);
 
             </header>
 
-            <!-- Statistics -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
 
                 <div class="bg-white p-6 rounded-xl shadow-sm">
@@ -122,7 +113,7 @@ $row3 = mysqli_fetch_assoc($result3);
                 </div>
 
                 <!-- Search and Filter -->
-                <!-- <form method="GET" action="index.php"
+                <form method="GET" action="filter.php"
                   class="flex flex-col sm:flex-row gap-3 mb-6">
 
                 <input
@@ -136,16 +127,16 @@ $row3 = mysqli_fetch_assoc($result3);
                     name="etat"
                     class="border border-slate-300 rounded-lg px-4 py-2">
                     <option value="">Tous les états</option>
-                    <option value="En ligne">En ligne</option>
-                    <option value="Hors ligne">Hors ligne</option>
-                    <option value="Maintenance">Maintenance</option>
+                    <option value="actif">En ligne</option>
+                    <option value="inactif">Hors ligne</option>
+                    <option value="en maintenance">Maintenance</option>
                 </select>
 
                 <button type="submit"
                         class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
                     Filtrer
                 </button>
-            </form> -->
+            </form>
 
                 <!-- Table -->
                 <div class="overflow-x-auto">
