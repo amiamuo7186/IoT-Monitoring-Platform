@@ -1,6 +1,9 @@
 <? include "data.php";
 session_start();
+
 if(isset($_GET['search']) &&  isset(($_GET['etat']))){
+$_SESSION["search"]=$_GET['search'];
+$_SESSION["etat"]=($_GET['etat']);
 $chercher = trim($_GET['search']);
 $etatfiltre = trim($_GET['etat']);
 $Query = "SELECT d.nom, d.id,d.numSerie,d.etat,l.nom  AS lieu FROM Devices d
@@ -136,14 +139,29 @@ $row3 = mysqli_fetch_assoc($result3);
                 <!-- Search and Filter -->
                 <form method="GET" action="index.php" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-                    <input type="text" name="search" placeholder="Rechercher un équipement..."
+                    <input type="text" name="search" placeholder="Rechercher un équipement..."  value= "<? echo($_SESSION["search"] ?? '') ?>"
                         class="border border-slate-300 rounded-lg px-4 py-2 w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
                     <select name="etat" class="border border-slate-300 rounded-lg px-4 py-2">
-                        <option value="">Tous les états</option>
-                        <option value="actif">En ligne</option>
-                        <option value="inactif">Hors ligne</option>
-                        <option value="en maintenance"> En Maintenance</option>
+                       <option value="">Tous les etats </option>
+                    <? if ($_SESSION["etat"] == "actif") { ?>
+                        <option value="actif" selected>Actif</option>
+                    <? }
+                    else { ?>
+                        <option value="actif" >Actif</option>
+                    <? } ?>
+                    <? if ($_SESSION["etat"] == "en maintenance") { ?>
+                        <option value="en maintenance" selected>En maintenance</option>
+                    <? } 
+                    else { ?>
+                        <option value="en maintenance" >en maintenance</option>
+                    <? } ?>
+                    <? if ($_SESSION["etat"] == "inactif") { ?>
+                        <option value="inactif" selected>Inactif</option>
+                    <? } 
+                    else { ?>
+                        <option value="inactif" >inactif</option>
+                    <? } ?>
                     </select>
 
                     <button type="submit" class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
