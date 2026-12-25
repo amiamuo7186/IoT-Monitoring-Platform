@@ -14,9 +14,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
     $nom = trim($_POST['nom']);
+    $_SESSION["nom"]= $nom;
     $numSerie = trim($_POST['numSerie']);
+    $_SESSION["numSerie"]=$numSerie;
     $id_Location = trim($_POST['id_Location']);
+    $_SESSION["id_location"]=$id_Location;
     $etat = trim($_POST['etat']);
+    $_SESSION["etat"]=$etat;
     $Query4 = "INSERT INTO Devices (numSerie, nom, etat, id_Location) VALUES (?,?,?,?)";
 
     $result4 = mysqli_prepare($con, $Query4);
@@ -24,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {mysqli_stmt_execute($result4);
      header("Location: index.php");;
     }catch(Exception $e) {
-        $errorMessage="Erreur d'ajout: " . $e->getMessage();
+        $errorMessage="Erreur d'ajout:Numero de serie deja existe  " ;
         ?>,
    <!DOCTYPE html>
 <html lang="fr">
@@ -67,8 +71,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </html>
     <?}
-
-   
-
-    // var_dump($result4);
 }?>

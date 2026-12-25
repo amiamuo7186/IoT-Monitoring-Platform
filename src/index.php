@@ -1,6 +1,9 @@
 <? include "data.php";
 session_start();
-$Query = "SELECT * FROM Devices";
+$Query = "SELECT d.nom, d.id,d.numSerie,d.etat,l.nom  AS lieu FROM Devices d
+INNER JOIN Locations l
+ON (l.id=d.id_Location)
+";
 $result = mysqli_query($con, $Query);
 $Query1 = "SELECT COUNT(*) FROM Devices WHERE etat='actif'";
 $result1 = mysqli_query($con, $Query1);
@@ -174,7 +177,7 @@ $row3 = mysqli_fetch_assoc($result3);
                                     </td>
 
                                     <td class="p-4 text-slate-600">
-                                        <? echo $row["id_Location"]; ?>
+                                        <? echo $row["lieu"]; ?>
                                     </td>
 
                                     <td class="p-4 whitespace-nowrap">

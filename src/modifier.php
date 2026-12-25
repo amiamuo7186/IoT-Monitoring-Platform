@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $result = mysqli_query($con, $Query4);
         header("Location: index.php");
     } catch (Exception $e) {
-        $errorMessage = "Erreur de modification : " . $e->getMessage();
+        $errorMessage = "Erreur de modification " ;
     }
 
     session_unset();

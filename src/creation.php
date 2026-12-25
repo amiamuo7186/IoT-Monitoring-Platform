@@ -39,9 +39,10 @@ session_start();
                     Numéro de série
                 </label>
 
-                <input type="text" id="numSerie" name="numSerie" placeholder="Ex : DEV-001" required
+              <input type="text" id="numSerie" name="numSerie" placeholder="Ex : DEV-001" required
+                    value=" <? echo ($_SESSION["numSerie"] ?? ""); ?>"
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                    <? if (isset($_SESSION["erreurNum"])) { ?>
+                <? if (isset($_SESSION["erreurNum"])) { ?>
                     <span class="block text-red-500 text-sm mt-1">
                         <? echo (htmlspecialchars($_SESSION["erreurNum"]));
                         unset($_SESSION['erreurNum']); ?>
@@ -49,12 +50,13 @@ session_start();
                 <? } ?>
             </div>
 
-            <div>
+           <div>
                 <label for="nom" class="block text-sm font-semibold text-slate-700 mb-2">
                     Nom de l'équipement
                 </label>
 
                 <input type="text" id="nom" name="nom" placeholder="Ex : Station météo" required
+                    value=" <? echo( $_SESSION["nom"] ?? "" ); ?>"
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                 <? if (isset($_SESSION["erreurNom"])) { ?>
                     <span class="block text-red-500 text-sm mt-1">
@@ -70,12 +72,28 @@ session_start();
                     État
                 </label>
 
-                <select id="etat" name="etat" required
+                <select id="etat" name="etat"  required
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white">
-                    <option value="">Sélectionner un état</option>
-                    <option value="actif">Actif</option>
-                    <option value="inactif">Inactif</option>
-                    <option value="en maintenance">En maintenance</option>
+                     <option value="">Sélectionner un état</option>
+                    <? if ( $_SESSION["etat"] == "actif") { ?>
+                        <option value="actif" selected>Actif</option>
+                    <? }
+                    else { ?>
+                        <option value="actif" >Actif</option>
+                    <? } ?>
+                    <? if ( $_SESSION["etat"] == "en maintenance") { ?>
+                        <option value="en maintenance" selected>En maintenance</option>
+                    <? } 
+                    else { ?>
+                        <option value="en maintenance" >en maintenance</option>
+                    <? } ?>
+                    <? if ( $_SESSION["etat"] == "inactif") { ?>
+                        <option value="inactif" selected>Inactif</option>
+                    <? } 
+                    else { ?>
+                        <option value="inactif" >inactif</option>
+                    <? } ?>
+
                 </select>
 
             </div>
@@ -85,13 +103,20 @@ session_start();
                 <label for="id_Location" class="block text-sm font-semibold text-slate-700 mb-2">
                     L'emplacement
                 </label>
-
-                <select id="id_Location" name="id_Location" required
+                <select id="id_Location" name="id_Location" required 
                     class="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition bg-white">
-                    <option value="">Sélectionner un état</option>
-                    <? foreach ($data as $row) { ?>
-                        <option value="<? echo $row["id"]; ?>"> <? echo $row["nom"] ?> </option>
-                    <? } ?>
+                    <option value="">Sélectionner un ville</option>
+                    <? foreach ($data as $row1) {
+                        
+                        if ($row1["id"] == $_SESSION["id_location"]) {
+                            ?>
+                            <option value="<?= $row1["id"]; ?>" selected > <? echo $row1["nom"] ?> </option>
+                        <? }
+                        else{?>
+                           <option  value="<?= $row1["id"]; ?>" > <? echo $row1["nom"]; ?>  </option>
+                    <?}
+                     
+                    } ?>
                 </select>
 
             </div>
@@ -105,14 +130,13 @@ session_start();
 
                 <button type="submit"
                     class="flex-1 px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-md">
-                    + Ajouter
+                   +Ajouter
                 </button>
 
             </div>
-
         </form>
     </div>
 
 </body>
-
+<?session_destroy();?>
 </html>
