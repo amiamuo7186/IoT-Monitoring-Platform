@@ -1,9 +1,27 @@
 <? include "data.php";
 session_start();
+if(isset($_GET['search']) &&  isset(($_GET['etat']))){
+$chercher = trim($_GET['search']);
+$etatfiltre = trim($_GET['etat']);
 $Query = "SELECT d.nom, d.id,d.numSerie,d.etat,l.nom  AS lieu FROM Devices d
 INNER JOIN Locations l
 ON (l.id=d.id_Location)
+WHERE d.nom LIKE '%$chercher%' AND d.etat='$etatfiltre' ";
+    if (empty(trim($_GET['etat']))) {
+        $etatfiltre = " ";
+        $Query = "SELECT d.nom, d.id,d.numSerie,d.etat,l.nom  AS lieu FROM Devices d
+INNER JOIN Locations l
+ON (l.id=d.id_Location)
+WHERE d.nom LIKE '%$chercher%'";
+    }
+} else {
+    $Query = "SELECT d.nom, d.id,d.numSerie,d.etat,l.nom  AS lieu FROM Devices d
+INNER JOIN Locations l
+ON (l.id=d.id_Location)
 ";
+   
+}
+
 $result = mysqli_query($con, $Query);
 $Query1 = "SELECT COUNT(*) FROM Devices WHERE etat='actif'";
 $result1 = mysqli_query($con, $Query1);
@@ -116,30 +134,22 @@ $row3 = mysqli_fetch_assoc($result3);
                 </div>
 
                 <!-- Search and Filter -->
-                <form method="GET" action="filter.php"
-                  class="flex flex-col sm:flex-row gap-3 mb-6">
+                <form method="GET" action="index.php" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Rechercher un équipement..."
-                    class="border border-slate-300 rounded-lg px-4 py-2 w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
+                    <input type="text" name="search" placeholder="Rechercher un équipement..."
+                        class="border border-slate-300 rounded-lg px-4 py-2 w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
-                <select
-                    name="etat"
-                    class="border border-slate-300 rounded-lg px-4 py-2">
-                    <option value="">Tous les états</option>
-                    <option value="actif">En ligne</option>
-                    <option value="inactif">Hors ligne</option>
-                    <option value="en maintenance">Maintenance</option>
-                </select>
+                    <select name="etat" class="border border-slate-300 rounded-lg px-4 py-2">
+                        <option value="">Tous les états</option>
+                        <option value="actif">En ligne</option>
+                        <option value="inactif">Hors ligne</option>
+                        <option value="en maintenance"> En Maintenance</option>
+                    </select>
 
-                <button type="submit"
-                        class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
-                    Filtrer
-                </button>
-            </form>
+                    <button type="submit" class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
+                        Filtrer
+                    </button>
+                </form>
 
                 <!-- Table -->
                 <div class="overflow-x-auto">
@@ -155,8 +165,31 @@ $row3 = mysqli_fetch_assoc($result3);
                         </thead>
 
                         <tbody class="divide-y divide-slate-100">
+                              <? if ($result->num_rows == 0) {
+                        ?>
 
-                            <? for ($i = 0; $i < $result->num_rows; $i++) {
+                        <tr>
+                            <td colspan="5" class="p-8 text-center">
+                                <div
+                                    class="flex flex-col items-center justify-center bg-red-50 border border-red-200 rounded-xl p-6">
+
+                                    <span class="text-red-500 text-3xl mb-2">!</span>
+
+                                    <p class="text-red-700 font-semibold text-lg">
+                                        Aucun résultat trouvé !
+                                    </p>
+
+                                    <p class="text-red-500 text-sm mt-1">
+                                        Aucune donnée disponible pour le moment.
+                                    </p>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        <?
+                    }
+                             for ($i = 0; $i < $result->num_rows; $i++) {
 
 
                                 $row = mysqli_fetch_assoc($result); ?>
