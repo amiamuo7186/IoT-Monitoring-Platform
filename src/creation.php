@@ -3,6 +3,7 @@ $Query = "SELECT  id, nom  FROM Locations";
 $result = mysqli_query($con, $Query);
 $data = mysqli_fetch_all($result, MYSQLI_ASSOC);
 session_start();
+
 ?>
 
 <!DOCTYPE html>
@@ -134,9 +135,10 @@ session_start();
                 </button>
 
             </div>
+           
         </form>
     </div>
 
 </body>
-<?session_destroy();?>
+
 </html>

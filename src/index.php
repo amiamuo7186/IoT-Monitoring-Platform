@@ -188,7 +188,7 @@ $row3 = mysqli_fetch_assoc($result3);
                                                 class="text-blue-600 hover:underline mr-3 cursor-pointer bg-transparent border-0">
                                         </form>
 
-                                        <form action="delete.php" method="POST" class="inline">
+                                        <form action="validation.php" method="POST" class="inline">
                                             <input type="hidden" name="id" value=" <?= $row["id"] ?>">
 
                                             <input type="submit" value="Supprimer"
