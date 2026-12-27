@@ -139,7 +139,8 @@ $row3 = mysqli_fetch_assoc($result3);
                 <!-- Search and Filter -->
                 <form method="GET" action="index.php" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-                    <input type="text" name="search" placeholder="Rechercher un équipement..."  value= "<? echo($_SESSION["search"] ?? '') ?>"
+                    <input type="text" name="search" placeholder="Rechercher un équipement..."  value= "<? echo($_SESSION["search"] ?? '') ;
+                    unset($_SESSION["search"]);?>"
                         class="border border-slate-300 rounded-lg px-4 py-2 w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
                     <select name="etat" class="border border-slate-300 rounded-lg px-4 py-2">
@@ -163,7 +164,7 @@ $row3 = mysqli_fetch_assoc($result3);
                         <option value="inactif" >inactif</option>
                     <? } ?>
                     </select>
-
+<? unset($_SESSION["etat"])?>
                     <button type="submit" class="bg-slate-800 text-white px-5 py-2 rounded-lg hover:bg-slate-700">
                         Filtrer
                     </button>
