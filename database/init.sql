@@ -1,205 +1,124 @@
 USE iot_platform;
 
 
-CREATE TABLE Locations (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(50) NOT NULL,
-    adresse VARCHAR(100) NOT NULL,
-    description VARCHAR(255)
+CREATE DATABASE quiz_app;
+
+-- Connect to quiz_app before executing the following statements.
+
+CREATE TABLE questions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    text TEXT NOT NULL,
+    next_question INT NULL,
+
+    CONSTRAINT fk_next_question
+        FOREIGN KEY (next_question)
+        REFERENCES questions(id)
+        ON DELETE SET NULL
 );
 
+CREATE TABLE answers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    text TEXT NOT NULL,
+    is_correct BOOLEAN NOT NULL DEFAULT FALSE,
+    question_id INT NOT NULL,
 
-CREATE TABLE Devices (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    numSerie VARCHAR(100) NOT NULL UNIQUE,
-    nom VARCHAR(50) NOT NULL,
-    etat ENUM('actif','en maintenance','inactif')  NOT NULL,
-    
-    id_Location INT NOT NULL,
-    CONSTRAINT fk_location_devices
-    FOREIGN KEY (id_Location) REFERENCES Locations(id)
-    ON DELETE CASCADE
+    CONSTRAINT fk_question
+        FOREIGN KEY (question_id)
+        REFERENCES questions(id)
+        ON DELETE CASCADE
 );
 
+INSERT INTO questions (id, text, next_question) VALUES
+(15, 'Which PHP keyword is used to implement an interface?', NULL),
+(14, 'What does OOP stand for?', 15),
+(13, 'Which method helps prevent SQL injection when using PDO?', 14),
+(12, 'What is the purpose of PHP sessions?', 13),
+(11, 'Which HTTP method is commonly used to submit form data?', 12),
+(10, 'What does MVC stand for?', 11),
+(9, 'Which SQL function counts rows?', 10),
+(8, 'What is the purpose of a FOREIGN KEY?', 9),
+(7, 'Which SQL clause filters records?', 8),
+(6, 'Which SQL command retrieves data from a table?', 7),
+(5, 'What does PDO stand for?', 6),
+(4, 'Which principle allows a class to inherit properties from another class?', 5),
+(3, 'What is the purpose of a constructor?', 4),
+(2, 'Which keyword is used to declare a class in PHP?', 3),
+(1, 'What is PHP?', 2);
+  
 
+INSERT INTO answers (text, is_correct, question_id) VALUES
 
-CREATE TABLE Sensors (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(50) NOT NULL,
-    type VARCHAR(50) NOT NULL,
-    unite VARCHAR(50) NOT NULL,
-    id_Devices INT NOT NULL,
-    CONSTRAINT fk_devices_sensors
-    FOREIGN KEY (id_Devices) REFERENCES Devices(id)
-    ON DELETE CASCADE
-);
+-- Question 1
+('A programming language', TRUE, 1),
+('A database management system', FALSE, 1),
+('An operating system', FALSE, 1),
 
+-- Question 2
+('class', TRUE, 2),
+('object', FALSE, 2),
+('function', FALSE, 2),
 
-CREATE TABLE Measurements (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    valeur FLOAT NOT NULL,
-    date DATETIME NOT NULL,
-    id_Sensors INT NOT NULL,
-    CONSTRAINT fk_sensors_measurements
-    FOREIGN KEY (id_Sensors) REFERENCES Sensors(id)
-    ON DELETE CASCADE
-);
+-- Question 3
+('Initialize an object when it is created', TRUE, 3),
+('Delete an object', FALSE, 3),
+('Connect to a database automatically', FALSE, 3),
 
+-- Question 4
+('Inheritance', TRUE, 4),
+('Encapsulation', FALSE, 4),
+('Polymorphism', FALSE, 4),
 
-CREATE TABLE Groupes (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(50) NOT NULL,
-    description VARCHAR(255)
-);
+-- Question 5
+('PHP Data Objects', TRUE, 5),
+('Personal Database Operations', FALSE, 5),
+('Programming Data Organization', FALSE, 5),
 
+-- Question 6
+('SELECT', TRUE, 6),
+('INSERT', FALSE, 6),
+('DELETE', FALSE, 6),
 
-CREATE TABLE deviceGroup (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    id_Group INT NOT NULL,
-    id_Device INT NOT NULL,
-    CONSTRAINT fk_group_devicegroup
-    FOREIGN KEY (id_Group) REFERENCES Groupes(id),
-    CONSTRAINT fk_devices_devicegroup
-    FOREIGN KEY (id_Device) REFERENCES Devices(id)
-    ON DELETE CASCADE
-);
+-- Question 7
+('WHERE', TRUE, 7),
+('ORDER BY', FALSE, 7),
+('GROUP BY', FALSE, 7),
 
+-- Question 8
+('Create a relationship between two tables', TRUE, 8),
+('Delete all records from a table', FALSE, 8),
+('Sort records alphabetically', FALSE, 8),
 
+-- Question 9
+('COUNT()', TRUE, 9),
+('SUM()', FALSE, 9),
+('AVG()', FALSE, 9),
 
+-- Question 10
+('Model View Controller', TRUE, 10),
+('Main Variable Class Object', FALSE, 10),
+('Multiple View Components', FALSE, 10),
 
--- 1. Locations
-INSERT INTO Locations (nom, adresse, description) VALUES
-('Siege Casablanca', '12 Boulevard Zerktouni, Casablanca', 'Bureaux administratifs'),
-('Entrepot Tanger', 'Zone franche, Tanger', 'Stockage et chambre froide'),
-('Usine Kenitra', 'Zone industrielle, Kenitra', 'Site de production'),
-('Centre de donnees Rabat', 'Technopolis, Rabat', 'Salle des serveurs'),
-('Agence Marrakech', 'Quartier Gueliz, Marrakech', 'Agence commerciale'),
-('Agence Agadir', 'Quartier Talborjt, Agadir', 'Agence en cours d''ouverture');
+-- Question 11
+('POST', TRUE, 11),
+('GET', FALSE, 11),
+('DELETE', FALSE, 11),
 
+-- Question 12
+('Store user information across multiple requests', TRUE, 12),
+('Create database tables', FALSE, 12),
+('Compile PHP code', FALSE, 12),
 
--- 2. Devices
-INSERT INTO Devices (numSerie, nom, etat, id_Location) VALUES
-('DEV-001', 'Station meteo toit', 'actif', 1),
-('DEV-002', 'Thermostat salle A', 'actif', 1),
-('DEV-003', 'Moniteur qualite air', 'actif', 1),
-('DEV-004', 'Compteur electrique', 'actif', 1),
-('DEV-005', 'Controleur chambre froide', 'actif', 2),
-('DEV-006', 'Moniteur entrepot', 'en maintenance', 2),
-('DEV-007', 'Analyseur de vibrations', 'actif', 3),
-('DEV-008', 'Controleur moteur', 'actif', 3),
-('DEV-009', 'Controleur hydraulique', 'actif', 3),
-('DEV-010', 'Controleur four', 'inactif', 3),
-('DEV-011', 'Moniteur baie serveurs', 'actif', 4),
-('DEV-012', 'Passerelle reseau', 'inactif', 5);
+-- Question 13
+('Prepared statements', TRUE, 13),
+('echo()', FALSE, 13),
+('var_dump()', FALSE, 13),
 
+-- Question 14
+('Object-Oriented Programming', TRUE, 14),
+('Operational Object Processing', FALSE, 14),
+('Organized Output Programming', FALSE, 14),
 
--- 3. Sensors
-INSERT INTO Sensors (nom, type, unite, id_Devices) VALUES
-('Temperature exterieure', 'temperature', 'C', 1),
-('Humidite exterieure', 'humidite', '%', 1),
-('Pression atmospherique', 'pression', 'hPa', 1),
-('Temperature salle A', 'temperature', 'C', 2),
-('CO2 bureaux', 'CO2', 'ppm', 3),
-('Humidite bureaux', 'humidite', '%', 3),
-('Puissance consommee', 'puissance', 'kW', 4),
-('Temperature chambre froide', 'temperature', 'C', 5),
-('Humidite entrepot', 'humidite', '%', 6),
-('Vibration machine', 'vibration', 'mm/s', 7),
-('Temperature moteur', 'temperature', 'C', 8),
-('Pression circuit', 'pression', 'bar', 9),
-('Temperature baie', 'temperature', 'C', 11),
-('Temperature four', 'temperature', 'C', 10);
-
-
--- 4. Measurements
-INSERT INTO Measurements (valeur, date, id_Sensors) VALUES
-(14.5, '2026-12-01 08:00:00', 1),
-(18.0, '2026-12-01 14:00:00', 1),
-(13.5, '2026-12-02 08:00:00', 1),
-(17.0, '2026-12-02 14:00:00', 1),
-
-(72.0, '2026-12-01 08:00:00', 2),
-(60.0, '2026-12-01 14:00:00', 2),
-(75.0, '2026-12-02 08:00:00', 2),
-
-(1015.0, '2026-12-01 08:00:00', 3),
-(1018.5, '2026-12-01 14:00:00', 3),
-(1021.0, '2026-12-02 08:00:00', 3),
-
-(23.5, '2026-12-03 09:00:00', 4),
-(20.0, '2026-12-01 09:00:00', 4),
-(21.5, '2026-12-02 09:00:00', 4),
-(22.0, '2026-12-02 15:00:00', 4),
-
-(450.0, '2026-12-01 08:30:00', 5),
-(820.0, '2026-12-01 11:30:00', 5),
-(1250.0, '2026-12-01 16:30:00', 5),
-(480.0, '2026-12-02 08:30:00', 5),
-
-(45.0, '2026-12-01 08:30:00', 6),
-(48.0, '2026-12-01 11:30:00', 6),
-(51.0, '2026-12-01 16:30:00', 6),
-
-(12.5, '2026-12-01 10:00:00', 7),
-(18.0, '2026-12-01 18:00:00', 7),
-(14.5, '2026-12-02 10:00:00', 7),
-
-(-18.0, '2026-12-01 06:00:00', 8),
-(-15.5, '2026-12-03 06:00:00', 8),
-(-19.0, '2026-12-01 18:00:00', 8),
-(-17.5, '2026-12-02 06:00:00', 8),
-
-(55.0, '2026-12-01 07:00:00', 9),
-(58.5, '2026-12-02 07:00:00', 9),
-(62.0, '2026-12-03 07:00:00', 9),
-
-(2.5, '2026-12-01 09:15:00', 10),
-(3.0, '2026-12-02 09:15:00', 10),
-(6.5, '2026-12-03 09:15:00', 10),
-
-(65.0, '2026-12-01 10:00:00', 11),
-(88.0, '2026-12-02 16:00:00', 11),
-(71.0, '2026-12-01 16:00:00', 11),
-(76.0, '2026-12-02 10:00:00', 11),
-
-(5.5, '2026-12-01 10:30:00', 12),
-(6.0, '2026-12-02 10:30:00', 12),
-(6.5, '2026-12-03 10:30:00', 12),
-
-(22.0, '2026-12-01 00:00:00', 13),
-(24.5, '2026-12-02 00:00:00', 13),
-(27.0, '2026-12-03 00:00:00', 13);
-
-
--- 5. Groupes
-INSERT INTO Groupes (nom, description) VALUES
-('Surveillance climatique', 'Temperature, humidite et qualite de l''air'),
-('Equipements critiques', 'Equipements a surveiller en priorite'),
-('Production', 'Equipements de la chaine de production'),
-('Energie', 'Suivi de la consommation electrique'),
-('Projet pilote', 'Groupe reserve aux futurs tests');
-
-
--- 6. Liens equipements / groupes
-INSERT INTO deviceGroup (id_Device, id_Group) VALUES
-(1, 1),
-(2, 1),
-(3, 1),
-(5, 1),
-(6, 1),
-(11, 1),
-
-(5, 2),
-(8, 2),
-(9, 2),
-(11, 2),
-
-(7, 3),
-(8, 3),
-(9, 3),
-(10, 3),
-
-(4, 4),
-(8, 4);
-
-COMMIT;
+-- Question 15
+('implements', TRUE, 15),
+('extends', FALSE, 15),
+('interface', FALSE, 15);
